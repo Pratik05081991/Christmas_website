@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10251d">
+    <meta name="description" content="Create a little Christmas magic. Personalize a festive greeting card and share it with someone you love.">
+    <title>A Christmas wish, just for you</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true"></div>
+    <div class="page-glow page-glow--left" aria-hidden="true"></div>
+    <div class="page-glow page-glow--right" aria-hidden="true"></div>
+
+    <div class="site-shell">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="Evergreen Wishes home">
+          <span class="wordmark__icon" aria-hidden="true">✳</span>
+          <span>evergreen <span class="wordmark__light">wishes</span></span>
+        </a>
+        <span class="masthead__note"><span aria-hidden="true">✦</span> A little holiday magic</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span aria-hidden="true">—</span> MADE WITH A LITTLE EXTRA LOVE <span aria-hidden="true">—</span></p>
+          <h1 id="page-title">A Christmas wish,<br><em>just for them.</em></h1>
+          <p class="intro__copy">A thoughtful little note, wrapped in a bit of Christmas magic.<br class="desktop-break"> Make it yours, then send it wherever they are.</p>
+        </section>
+
+        <section class="maker" aria-label="Personalize your Christmas card">
+          <form class="customizer" id="card-form">
+            <div class="section-heading">
+              <span class="section-heading__step">01</span>
+              <div>
+                <p class="eyebrow">MAKE IT PERSONAL</p>
+                <h2>Your special someone</h2>
+              </div>
+            </div>
+
+            <label class="field" for="recipient">
+              <span class="field__label">Their name</span>
+              <span class="field__hint">How should we address your card?</span>
+              <input id="recipient" name="recipient" type="text" maxlength="40" placeholder="e.g. Alex" autocomplete="name" required>
+              <span class="field__count" id="name-count" aria-hidden="true">0 / 40</span>
+            </label>
+
+            <label class="field field--message" for="message">
+              <span class="field__label">A little note</span>
+              <span class="field__hint">Add a personal dedication, from the heart.</span>
+              <textarea id="message" name="message" rows="3" maxlength="180" placeholder="Wishing you a season full of wonder and warmth…"></textarea>
+              <span class="field__count" id="message-count" aria-hidden="true">0 / 180</span>
+            </label>
+
+            <div class="form-divider"><span aria-hidden="true">✦</span></div>
+            <p class="form-note">Your words stay yours. They’re saved only in the link you share.</p>
+
+            <button class="button button--primary" type="submit">
+              Create their card <span aria-hidden="true">↗</span>
+            </button>
+
+            <div class="share-tools" id="share-tools" hidden>
+              <p class="share-tools__label">YOUR CARD IS READY TO TRAVEL</p>
+              <div class="link-field">
+                <input id="share-url" type="text" aria-label="Your shareable card link" readonly>
+                <button class="copy-button" id="copy-button" type="button" aria-label="Copy card link">
+                  <span aria-hidden="true">▢</span> Copy
+                </button>
+              </div>
+              <a class="button button--whatsapp" id="whatsapp-button" href="#" target="_blank" rel="noopener noreferrer">
+                <span class="whatsapp-mark" aria-hidden="true">◔</span> Send with WhatsApp
+              </a>
+              <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="preview">
+            <div class="preview__heading">
+              <span class="preview__label"><span class="live-dot" aria-hidden="true"></span> A LITTLE SNEAK PEEK</span>
+              <span class="preview__hint">Your card, as they’ll see it</span>
+            </div>
+            <article class="card" aria-label="Christmas greeting card preview" aria-live="polite">
+              <div class="card__frame" aria-hidden="true"></div>
+              <div class="card__sparkle card__sparkle--one" aria-hidden="true">✧</div>
+              <div class="card__sparkle card__sparkle--two" aria-hidden="true">✦</div>
+              <div class="card__sparkle card__sparkle--three" aria-hidden="true">✧</div>
+              <div class="card__garland" aria-hidden="true"><span>✦</span><i></i><i></i><i></i><i></i><span>✦</span></div>
+
+              <div class="card__content">
+                <p class="card__overline">A WISH FOR YOU THIS HOLIDAY</p>
+                <h2 class="card__greeting">Merry <span>Christmas</span></h2>
+                <div class="card__rule" aria-hidden="true"><span>✳</span></div>
+                <div class="card__recipient-block">
+                  <p class="card__to">With love to</p>
+                  <p class="card__recipient" id="preview-recipient">Someone special</p>
+                  <p class="card__message" id="preview-message">May your days be merry, bright, and full of little wonders.</p>
+                </div>
+                <p class="card__signoff">WITH LOVE, THIS CHRISTMAS <span aria-hidden="true">♥</span></p>
+              </div>
+
+              <div class="tree" aria-hidden="true">
+                <span class="tree__star">✦</span>
+                <span class="tree__tier tree__tier--one"></span>
+                <span class="tree__tier tree__tier--two"></span>
+                <span class="tree__tier tree__tier--three"></span>
+                <span class="tree__tier tree__tier--four"></span>
+                <span class="tree__trunk"></span>
+                <span class="tree__light tree__light--one"></span>
+                <span class="tree__light tree__light--two"></span>
+                <span class="tree__light tree__light--three"></span>
+                <span class="tree__light tree__light--four"></span>
+                <span class="tree__light tree__light--five"></span>
+                <span class="tree__light tree__light--six"></span>
+                <span class="tree__light tree__light--seven"></span>
+                <span class="tree__light tree__light--eight"></span>
+                <span class="tree__ornament tree__ornament--one"></span>
+                <span class="tree__ornament tree__ornament--two"></span>
+                <span class="tree__ornament tree__ornament--three"></span>
+                <span class="tree__ornament tree__ornament--four"></span>
+                <span class="tree__ornament tree__ornament--five"></span>
+                <span class="tree__ornament tree__ornament--six"></span>
+              </div>
+
+              <div class="card__bottom-sprig card__bottom-sprig--left" aria-hidden="true">✳</div>
+              <div class="card__bottom-sprig card__bottom-sprig--right" aria-hidden="true">✳</div>
+            </article>
+            <p class="preview__caption"><span aria-hidden="true">✧</span> A keepsake made just for them <span aria-hidden="true">✧</span></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Made for the moments that matter.</span>
+        <span class="footer__star" aria-hidden="true">✳</span>
+        <span>Wishing you a wonder-filled Christmas</span>
+      </footer>
+    </div>
+  </body>
+</html>
