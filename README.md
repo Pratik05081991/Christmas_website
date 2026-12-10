@@ -19,7 +19,11 @@ Then visit `http://localhost:8000`.
 3. Select **Create their card** to make a link containing the card details.
 4. Copy the link or open the WhatsApp share link.
 
-The recipient and optional dedication are stored in the URL as `to` and `message` query parameters. Opening the link restores the card automatically. The greeting itself always reads **Merry Christmas**. Names are limited to 40 characters and dedications to 180 characters.
+The recipient and optional dedication are stored in the URL as `to` and `message` query parameters. Opening the link restores the card automatically. The greeting itself always reads **Merry Christmas**. Names are limited to 40 Unicode code points and dedications to 180 Unicode code points; counters use the same limits.
+
+## Privacy
+
+The recipient name and dedication are part of the shareable URL. Anyone with that link can read them, and URLs may remain in browser history or hosting request logs. The app does not use accounts, cookies, analytics, a database, or other persistent storage. Avoid putting sensitive information in a card. Choosing WhatsApp opens a message containing the complete share link.
 
 ## Deploy
 
@@ -35,6 +39,8 @@ The recipient and optional dedication are stored in the URL as `to` and `message
 1. Create a new site from the GitHub repository, or drag this folder into Netlify’s manual deploy area.
 2. Leave the build command empty and set the publish directory to the project root.
 3. After publishing, open the site URL and test a generated share link on that URL.
+
+Netlify reads the root `_headers` file and applies its security headers. GitHub Pages does not apply this file; configure equivalent headers with a host that supports them if deploying there.
 
 The app constructs share links from the URL where it is currently running. Generate final links from the published site—not from a local `file:` URL or development server—so recipients can open them online.
 
